@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Manual de Cotización — El Cuarto Sentido</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1A17; --ivory:#F6F1E9; --paper:#FBF8F3;
+    --amber:#B8863B; --amber-deep:#8C6528; --sage:#5E6650;
+    --plum:#5A4552; --blue:#4F6367; --wait:#8C5A4A; --line:#E4DACB;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px;}
+
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-deep);font-weight:600;margin-bottom:10px;}
+  h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(25px,3.6vw,38px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em;}
+  .sub{color:#6B6357;font-size:14.5px;max-width:640px;line-height:1.5;}
+
+  /* Reglas de oro */
+  .rules{margin:26px 0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .rule{background:var(--paper);padding:16px 16px;}
+  .rule .rn{font-family:'Fraunces',serif;font-size:13px;color:var(--amber-deep);font-weight:600;margin-bottom:6px;}
+  .rule p{margin:0;font-size:12.5px;color:#4B463F;line-height:1.5;}
+  @media (max-width:720px){ .rules{grid-template-columns:repeat(2,1fr);} }
+
+  /* Diagnóstico */
+  .diag{background:var(--ink);color:var(--ivory);border-radius:14px;padding:20px 22px;margin-bottom:34px;}
+  .diag .lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:12px;}
+  .diag ol{margin:0;padding-left:0;list-style:none;counter-reset:d;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;}
+  .diag li{counter-increment:d;position:relative;padding-left:30px;font-size:13px;line-height:1.4;opacity:.94;}
+  .diag li:before{content:counter(d);position:absolute;left:0;top:-1px;width:20px;height:20px;border:1px solid var(--amber);color:var(--amber);border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .diag li b{color:#fff;font-weight:600;}
+  @media (max-width:640px){ .diag ol{grid-template-columns:1fr;} }
+
+  /* Tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px;}
+  .tab{padding:11px 4px;margin-right:18px;font-size:12.5px;font-weight:600;color:#9A9186;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s ease;user-select:none;white-space:nowrap;}
+  .tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+  .tab.active{color:var(--ink);border-bottom-color:var(--amber);}
+  .tab:hover{color:var(--ink);}
+
+  .panel{display:none;animation:fade .25s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  h2{font-family:'Fraunces',serif;font-weight:500;font-size:19px;margin:0 0 14px;}
+  .note{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;}
+  .note p{margin:0;font-size:13px;color:#6B6357;line-height:1.55;}
+  .note .flag{font-size:11px;font-weight:700;color:var(--amber-deep);white-space:nowrap;letter-spacing:.04em;text-transform:uppercase;}
+
+  table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;}
+  thead th{text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#9A9186;font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);}
+  tbody td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  .amount{font-family:'Fraunces',serif;font-weight:500;font-size:14px;}
+  .seg{font-weight:600;}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+  .pill.sage{background:rgba(94,102,80,.14);color:var(--sage);}
+  .pill.amber{background:rgba(184,134,59,.16);color:var(--amber-deep);}
+  .pill.no{background:rgba(140,90,74,.12);color:var(--wait);}
+
+  .deflist{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .deflist li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.5;color:#4B463F;}
+  .deflist li b{color:var(--ink);}
+
+  .lever{background:linear-gradient(135deg,#3F4A34,#5E6650);border-radius:14px;padding:18px 22px;color:#F6F1E9;margin:6px 0 4px;}
+  .lever .lt{font-family:'Fraunces',serif;font-size:15px;margin:0 0 6px;color:#fff;}
+  .lever p{margin:0;font-size:12.8px;line-height:1.6;opacity:.94;}
+
+  /* Tarjetas de servicio (precios) */
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+  @media (max-width:640px){ .svc-grid{grid-template-columns:1fr;} }
+  .svc-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .svc-head{padding:13px 16px;font-family:'Fraunces',serif;font-size:15px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .svc-head span{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:999px;white-space:nowrap;}
+  .svc-head.self{background:var(--blue);}
+  .svc-head.scent{background:var(--amber-deep);}
+  .svc-row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);}
+  .svc-row .nm{flex:1;font-size:12.5px;color:#4B463F;line-height:1.35;}
+  .svc-row .pr{font-family:'Fraunces',serif;font-weight:500;font-size:14px;color:var(--ink);white-space:nowrap;}
+  .svc-foot{margin:0;padding:11px 16px;font-size:11.5px;color:#7A7264;background:var(--ivory);border-top:1px solid var(--line);line-height:1.45;}
+
+  .steps{counter-reset:s;list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .steps li{counter-increment:s;position:relative;padding:12px 16px 12px 46px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.5;color:#4B463F;}
+  .steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:22px;height:22px;background:var(--amber);color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .steps li b{color:var(--ink);}
+
+  .palancas{font-size:13px;color:#4B463F;line-height:1.7;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;}
+  .palancas b{color:var(--ink);}
+  .approve{margin-top:12px;background:var(--ink);color:var(--ivory);border-radius:10px;padding:13px 18px;font-size:12.8px;line-height:1.5;}
+  .approve b{color:var(--amber);}
+  a.link{color:var(--amber-deep);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:#9A9186;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">El Cuarto Sentido · Uso interno</div>
+  <h1>Manual de cotización — guía de venta</h1>
+  <p class="sub">Referencia de bolsillo para el vendedor. Qué ofrecer, cómo dimensionarlo y cómo cerrar el número sin bajar del margen piso. Se usa en vivo, durante la conversación.</p>
+
+  <!-- REGLAS DE ORO -->
+  <div class="rules">
+    <div class="rule"><div class="rn">Regla 1</div><p>Sin costeo no hay cotización. Se costea <b>antes</b> de enviar.</p></div>
+    <div class="rule"><div class="rn">Regla 2</div><p>Piso de margen: <b>40%</b> sobre el proyecto <b>anual</b>. Debajo → aprobación de <b>Dirección</b>.</p></div>
+    <div class="rule"><div class="rn">Regla 3</div><p>Nunca cotizar sin <b>m³</b>. Si no los hay: m² × altura.</p></div>
+    <div class="rule"><div class="rn">Regla 4</div><p>El margen se gana bajando <b>frecuencia de servicio y potencia</b>, no subiendo precio.</p></div>
+  </div>
+
+  <!-- DIAGNÓSTICO -->
+  <div class="diag">
+    <div class="lbl">Diagnóstico — pregunta esto antes de hablar de precio</div>
+    <ol>
+      <li><b>¿Cuántos puntos</b> a aromatizar? → define segmento</li>
+      <li><b>m³ por espacio</b> (o m² × altura)</li>
+      <li><b>¿A piso o a ductos HVAC?</b> ¿Tiene HVAC? ¿Cuál es viable?</li>
+      <li><b>¿Qué tan fuerte</b> lo quieren? → tier de aroma + potencia</li>
+      <li><b>¿Un punto o cadena</b> / multiubicación? → ¿escala a corp/enterprise?</li>
+    </ol>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" data-tab="s1"><span class="dot" style="background:var(--amber-deep)"></span>Segmento &amp; modelo</div>
+    <div class="tab" data-tab="s2"><span class="dot" style="background:var(--blue)"></span>Equipo &amp; potencia</div>
+    <div class="tab" data-tab="s3"><span class="dot" style="background:var(--plum)"></span>Aroma</div>
+    <div class="tab" data-tab="s4"><span class="dot" style="background:var(--sage)"></span>Servicio &amp; zonas</div>
+    <div class="tab" data-tab="s5"><span class="dot" style="background:var(--amber)"></span>Precio &amp; costeo</div>
+  </div>
+
+  <!-- 1 · SEGMENTO -->
+  <div class="panel active" id="s1">
+    <h2>Segmento por número de difusores</h2>
+    <table>
+      <thead><tr><th>Segmento</th><th>Difusores</th><th>Modalidades disponibles</th><th>IoT</th></tr></thead>
+      <tbody>
+        <tr><td class="seg">Small</td><td>1 – 4</td><td>Self-service · Compra + suscripción</td><td><span class="pill no">No</span></td></tr>
+        <tr><td class="seg">Mid</td><td>5 – 10</td><td>Self-service · Scent as a Service · APM</td><td><span class="pill amber">Opcional</span></td></tr>
+        <tr><td class="seg">Corporate</td><td>10 – 50</td><td>Self-service · Scent as a Service · APM</td><td><span class="pill sage">Sugerido</span></td></tr>
+        <tr><td class="seg">Enterprise</td><td>50 +</td><td>A la medida — cadenas / multiubicación</td><td><span class="pill sage">Base</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="deflist">
+      <li><b>Self-service (renta):</b> el cliente cambia las recargas; se le envían guías con aroma. Mín. 12 meses. Sin visita técnica salvo que la pida (costo extra por equipo).</li>
+      <li><b>Compra + suscripción:</b> el cliente compra el difusor y se suscribe al aroma por paquetería. Sin IoT. Perfil small.</li>
+      <li><b>Scent as a Service (renta full):</b> renta + servicio técnico incluido. Mín. 12 meses.</li>
+      <li><b>APM (modelo completo):</b> difusor + aroma + desarrollo de narrativa olfativa + formulario de mediciones + activaciones co-creadas con el equipo de marketing (guía experiencial, p. ej. cena a ciegas). ECS aporta expertise, no capital; elementos extra a costo preferencial.</li>
+    </ul>
+    <div class="note"><span class="flag">Enterprise</span><p>No se explica a detalle en llamada. Solo pon sobre la mesa que existe el esquema para grupos y multiubicación, y que se cotiza a la talla con tecnología IoT.</p></div>
+  </div>
+
+  <!-- 2 · EQUIPO -->
+  <div class="panel" id="s2">
+    <h2>Equipo sugerido por m³</h2>
+    <table>
+      <thead><tr><th>Equipo</th><th>Espacio recomendado</th><th>Tanque</th></tr></thead>
+      <tbody>
+        <tr><td class="seg">NOVA</td><td>100 – 200 m³</td><td>200 ml</td></tr>
+        <tr><td class="seg">J36</td><td>100 – 200 m³</td><td>400 ml</td></tr>
+        <tr><td class="seg">Stella</td><td>200 – 400 m³</td><td>300 ml</td></tr>
+        <tr><td class="seg">A3000</td><td>200 – 400 m³ · 500 + m³</td><td>800 ml</td></tr>
+      </tbody>
+    </table>
+    <div class="lever">
+      <p class="lt">Palanca de potencia</p>
+      <p>Un espacio de 200 m³ puede llevar un A3000 a <b>baja potencia</b>: el tanque de 800 ml rinde mucho más, y eso habilita relleno bimestral o trimestral. Sobredimensionar + bajar potencia = menos rellenos = más margen.</p>
+    </div>
+    <div class="note"><span class="flag">Consumo</span><p>Consumo = duty cycle [trabajo ÷ (trabajo + pausa)] × flujo × horas × días. Sácalo con la <b>Calculadora de Potencias</b> antes de costear.</p></div>
+    <div class="note"><span class="flag">Instalación</span><p>Dos opciones desde el inicio: <b>a piso</b> o <b>a ductos HVAC</b> (cualquier tier puede tener HVAC). El cliente puede instalar el HVAC él mismo; en self-service, esa instalación se puede cobrar.</p></div>
+  </div>
+
+  <!-- 3 · AROMA -->
+  <div class="panel" id="s3">
+    <h2>Aroma — el driver real del costo</h2>
+    <table>
+      <thead><tr><th>Tier</th><th>Costo de insumo</th><th>Cuándo</th></tr></thead>
+      <tbody>
+        <tr><td class="seg">Regular</td><td class="amount">&lt; $0.50 / ml</td><td>Base. Mejor margen.</td></tr>
+        <tr><td class="seg">Premium</td><td class="amount">&gt; $0.50 / ml <span style="color:#9A9186">(tope ~$0.98)</span></td><td>Cuando piden mayor calidad o intensidad.</td></tr>
+      </tbody>
+    </table>
+    <ul class="deflist">
+      <li><b>Dilución con aditivo ($0.20/ml):</b> fórmula 70/30 (70% esencia · 30% aditivo) baja el costo de mezcla. Palanca para <b>bajar precio o subir margen</b> sin cambiar el equipo. El costeador ya maneja 80/20, 70/30, 60/40 y 50/50.</li>
+      <li><b>Desarrollo de aroma desde cero:</b> $3,000 – $5,000 USD, cobrable aparte como línea propia.</li>
+      <li><b>Intensidad:</b> "¿qué tan fuerte lo quieren?" define tier + potencia + consumo. Es la pregunta que amarra el costo del aroma.</li>
+    </ul>
+  </div>
+
+  <!-- 4 · SERVICIO -->
+  <div class="panel" id="s4">
+    <h2>Servicio y zonas</h2>
+    <table>
+      <thead><tr><th>Costo de visita (a ECS)</th><th>Zona</th></tr></thead>
+      <tbody>
+        <tr><td class="amount">$500 MXN</td><td>Zona general</td></tr>
+        <tr><td class="amount">$300 MXN</td><td>Alta concentración — Polanco, Zona Esmeralda</td></tr>
+      </tbody>
+    </table>
+    <div class="lever">
+      <p class="lt">Trimestral = 4 visitas al año, no 12</p>
+      <p>Concentrar el servicio en visitas trimestrales baja drásticamente el costo operativo y permite dar mejores precios manteniendo 40%+. En zonas clave, con visita cada 3 meses, el costo de servicio se vuelve marginal.</p>
+    </div>
+    <ul class="deflist">
+      <li><b>Full Service trimestral:</b> el cliente recibe 3 recargas, hace los 2 primeros cambios y al mes 3 el técnico acude a servicio preventivo + mantenimiento.</li>
+      <li><b>Self Service trimestral:</b> el cliente hace todos los cambios. 4 guías al año (una por trimestre), 2 recargas incluidas por envío.</li>
+    </ul>
+    <div class="note"><span class="flag">Small market</span><p>El servicio <b>no va incluido</b>. Si el cliente lo pide, se cobra +$300 – $500 MXN por equipo por visita (según zona).</p></div>
+  </div>
+
+  <!-- 5 · PRECIO Y COSTEO -->
+  <div class="panel" id="s5">
+    <h2>Precios guía de renta <span style="font-size:12px;color:#9A9186;font-family:'Inter'">(+ IVA)</span></h2>
+    <table>
+      <thead><tr><th>Equipo</th><th>Uso típico</th><th>Renta / mes</th></tr></thead>
+      <tbody>
+        <tr><td class="seg">J36 · Stella</td><td>Lobbys, baños, espacios medianos</td><td class="amount">$600 – $1,000 +</td></tr>
+        <tr><td class="seg">A3000</td><td>Espacios grandes</td><td class="amount">$1,200 – $1,900</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:#7A7264;margin:0 0 20px;">El precio se mueve según aroma, nivel de servicio, tier y zona.</p>
+
+    <h2 style="font-size:16px;">Ejemplos — A3000, servicio trimestral</h2>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-head self">Self Service <span>cualquier zona</span></div>
+        <div class="svc-row"><span class="nm">Regular</span><span class="pr">$1,000</span><span class="pill sage">45.6%</span></div>
+        <div class="svc-row"><span class="nm">Premium diluido 70/30</span><span class="pr">$1,150</span><span class="pill amber">39 – 42%</span></div>
+        <p class="svc-foot">Precio base, válido en cualquier zona. El cliente cambia sus recargas.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-head scent">Scent as a Service <span>con servicio</span></div>
+        <div class="svc-row"><span class="nm">Regular</span><span class="pr">$1,300 – $1,450</span><span class="pill sage">≥ 40%</span></div>
+        <div class="svc-row"><span class="nm">Premium</span><span class="pr">$1,700 – $1,900</span><span class="pill amber">≥ 40%</span></div>
+        <p class="svc-foot">La cifra baja es la base; sube según el costo de servicio (visita y logística).</p>
+      </div>
+    </div>
+
+    <h2 style="font-size:16px;margin-top:22px;">Costeo en 3 pasos</h2>
+    <ol class="steps">
+      <li><b>Calculadora de Potencias</b> → ml/mes según equipo, potencia y horas.</li>
+      <li><b>Ajusta por frecuencia de relleno</b> (mensual / bimestral / trimestral) → volumen real de aroma.</li>
+      <li><b>Costeador</b> → confirma margen ≥ 40% sobre proyecto anual. Aplica a contratos mín. 12 meses (rent self-service y Scent as a Service). <a class="link" href="https://4sfacilities.github.io/costeador/" target="_blank">Abrir costeador →</a></li>
+    </ol>
+    <div class="palancas">
+      <b>Si el margen queda por debajo del 40%, palancas en orden:</b><br>
+      1. Bajar frecuencia de servicio (mensual → trimestral) · 2. Bajar potencia / duty cycle · 3. Diluir aroma 70/30 o pasar a Regular · 4. Ajustar precio.
+    </div>
+    <div class="approve">Toda cotización <b>por debajo del 40%</b> requiere <b>aprobación de Dirección</b> antes de enviarse.</div>
+  </div>
+
+  <footer>
+    Comercializadora y Especialidades SEA · SA de CV — documento interno de cotización.<br>
+    Los rangos son referencia base para cotización; todo número final se valida en el costeador antes de enviar. Recuerda traducir el número interno al lenguaje de marca en la cotización al cliente.
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
